@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academia Master | Learn to code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="jak1.css">
+  <script src="jag.js" defer></script>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Academia Master home"><img class="brand-logo" src="academia-logo.png" alt="Academia Master"></a>
+    <p class="side-label">YOUR SPACE</p>
+    <nav class="side-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="dashboard" type="button"><span class="nav-icon">⌂</span> Dashboard</button>
+      <button class="nav-link student-only" data-view="modules" type="button"><span class="nav-icon">▤</span> Lessons</button>
+      <button class="nav-link student-only" data-view="lab" type="button"><span class="nav-icon">⌨</span> Code lab</button>
+      <button class="nav-link student-only" data-view="profile" type="button"><span class="nav-icon">☺</span> Profile</button>
+      <button class="nav-link student-only" data-view="shop" type="button"><span class="nav-icon">★</span> Rewards</button>
+      <button class="nav-link admin-only" data-view="students" type="button"><span class="nav-icon">♙</span> Students</button>
+      <button class="nav-link admin-only" data-view="submissions" type="button"><span class="nav-icon">✎</span> Submissions</button>
+      <button class="nav-link" data-view="history" type="button"><span class="nav-icon">◷</span> Login history</button>
+      <button class="nav-link" data-view="settings" type="button"><span class="nav-icon">⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-card student-only"><span class="sidebar-stars" id="sideStars">★ 0 stars</span><p>Pass lessons and solve code tasks to earn stars.</p></div>
+      <button id="logoutButton" class="logout-button" type="button">↪ <span>Log out</span></button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button id="menuButton" class="menu-button" type="button" aria-label="Open navigation">☰</button>
+      <div class="breadcrumb">Academia Master <span>/</span> <strong id="breadcrumbPage">Dashboard</strong></div>
+      <div class="topbar-right">
+        <span class="star-chip student-only" id="starChip">★ 0</span>
+        <button id="themeToggle" class="icon-button" type="button" aria-label="Switch light or dark mode">◐</button>
+        <span id="roleBadge" class="role-badge">Student</span>
+        <span id="userAvatar" class="avatar" aria-label="User avatar">S</span>
+      </div>
+    </header>
+
+    <section id="dashboardView" class="view active">
+      <div class="welcome-row">
+        <div><p class="eyebrow" id="dateLabel"></p><h1 id="welcomeTitle">Welcome!</h1><p class="muted" id="welcomeSubtitle"></p></div>
+      </div>
+      <div id="studentDashboard">
+        <div class="stats-grid">
+          <article class="stat-card progress-stat">
+            <div><span class="stat-label">OVERALL PROGRESS</span><strong id="progressNumber">0%</strong><span id="progressHint" class="stat-hint"></span></div>
+            <div id="progressRing" class="progress-ring"><span id="ringValue">0%</span></div>
+          </article>
+          <article class="stat-card"><span class="stat-icon purple">▤</span><span class="stat-label">LESSONS COMPLETED</span><strong class="stat-number"><span id="completedCount">0</span><small> / 5</small></strong><span class="stat-hint">Score 7/10 to complete</span></article>
+          <article class="stat-card"><span class="stat-icon amber">★</span><span class="stat-label">STARS EARNED</span><strong class="stat-number" id="starCount">0</strong><span class="stat-hint">Spend them in Rewards</span></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">ACHIEVEMENTS</p><h2>Your badges</h2></div></div>
+        <div id="achievements" class="swatch-row" style="margin:0 0 6px"></div>
+        <div class="section-heading section-gap"><div><p class="eyebrow">YOUR CURRICULUM</p><h2>Programming lessons</h2></div><button class="text-button" data-go="modules" type="button">View all →</button></div>
+        <div id="dashboardModules" class="module-grid"></div>
+      </div>
+      <div id="adminDashboard" class="hidden">
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">♙</span><span class="stat-label">TOTAL STUDENTS</span><strong class="stat-number" id="totalStudents">0</strong><span class="stat-hint">Across all sections</span></article>
+          <article class="stat-card"><span class="stat-icon amber">✎</span><span class="stat-label">AWAITING REVIEW</span><strong class="stat-number" id="pendingCount">0</strong><span class="stat-hint">Code submissions</span></article>
+          <article class="stat-card"><span class="stat-icon blue">◷</span><span class="stat-label">STUDENT SIGN-INS</span><strong class="stat-number" id="studentLogins">0</strong><span class="stat-hint">Recorded in this browser</span></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">ACTIVITY LOG</p><h2>Recent student activity</h2></div></div>
+        <div class="panel table-wrap"><table><thead><tr><th>TIME</th><th>STUDENT</th><th>ACTIVITY</th></tr></thead><tbody id="activityLog"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="modulesView" class="view">
+      <div class="page-heading"><p class="eyebrow">BITE-SIZED LESSONS</p><h1>Lessons</h1><p class="muted">Short steps, then a 10-question activity. Advanced lessons unlock with stars.</p></div>
+      <div id="allModules" class="module-grid"></div>
+    </section>
+
+    <section id="labView" class="view">
+      <div class="page-heading"><p class="eyebrow">HANDS-ON PRACTICE</p><h1>Code lab</h1><p class="muted">Write HTML, CSS, JavaScript or Java. Run with the button or Ctrl+Enter.</p></div>
+      <div class="lab-grid">
+        <div class="lab-side">
+          <label class="field"><span>CHALLENGE</span><select id="taskSelect"></select></label>
+          <div class="task-box" id="taskBox"></div>
+          <label class="field"><span>OPEN A CODE FILE</span><input id="fileInput" type="file" accept=".js,.java,.html,.htm,.css,.txt"></label>
+          <p class="lab-note">HTML, CSS and JS run together in a sandboxed live preview. Java runs on a remote compiler (see JAVA_API in jag.js).</p>
+        </div>
+        <div class="lab-main" id="labMain" data-pane="code">
+          <div class="pane-switch" role="tablist"><button class="active" data-pane-btn="code" type="button">Code</button><button data-pane-btn="out" type="button">Output</button></div>
+          <div class="lang-tabs" role="tablist" aria-label="Language">
+            <button data-lang="html" type="button">HTML</button><button data-lang="css" type="button">CSS</button><button class="active" data-lang="js" type="button">JavaScript</button><button data-lang="java" type="button">Java</button>
+          </div>
+          <div class="code-pane">
+            <div class="editor-toolbar"><span class="editor-file" id="fileName">script.js</span>
+              <div class="editor-actions"><button id="resetCode" class="secondary-button" type="button">Reset</button><button id="runCode" class="primary-button alt" type="button">▶ Run</button><button id="submitCode" class="primary-button" type="button">Submit</button></div></div>
+            <div class="editor-shell"><div class="editor-gutter" id="gutter"></div>
+              <div class="code-wrap"><pre id="hl" aria-hidden="true"></pre><textarea id="codeEditor" spellcheck="false" autocapitalize="off" aria-label="Code editor"></textarea></div></div>
+          </div>
+          <div class="out-panel console-panel">
+            <div class="lang-tabs"><button data-out="preview" type="button">Live preview</button><button class="active" data-out="console" type="button">Console</button><button id="clearConsole" class="text-button" type="button" style="margin-left:auto">Clear</button></div>
+            <iframe id="previewFrame" class="hidden" title="Live preview" sandbox="allow-scripts"></iframe>
+            <pre class="console-output" id="consoleOut">Press Run to see output.</pre>
+          </div>
+        </div>
+      </div>
+      <div class="section-heading section-gap"><div><p class="eyebrow">YOUR WORK</p><h2>My submissions</h2></div></div>
+      <div class="panel table-wrap"><table><thead><tr><th>TIME</th><th>FILE</th><th>STATUS</th><th>STARS</th><th>TEACHER FEEDBACK</th></tr></thead><tbody id="mySubs"></tbody></table></div>
+    </section>
+
+    <section id="profileView" class="view">
+      <article class="panel dc-card">
+        <div class="dc-banner"></div>
+        <div class="dc-head">
+          <label class="dc-avatar-wrap" title="Change avatar"><span class="avatar dc-avatar" id="pfAvatar"></span><input id="avatarInput" type="file" accept="image/*" hidden></label>
+          <div><h1 id="pfName"></h1><span class="muted small" id="pfTag"></span></div>
+        </div>
+        <div class="dc-body">
+          <div class="dc-box"><h3>ABOUT ME</h3><textarea id="bioInput" maxlength="160" placeholder="Tell people what you're building…"></textarea><button id="saveBio" class="secondary-button" type="button">Save bio</button></div>
+          <div class="dc-box"><h3>BADGE SHOWCASE</h3><div class="rack" id="rack"></div><p class="muted small">Equip up to 3 earned badges. Click one to remove it.</p></div>
+          <div class="profile-grid" id="pfStats"></div>
+        </div>
+      </article>
+      <div class="section-heading section-gap"><div><p class="eyebrow">ACHIEVEMENTS</p><h2>All badges</h2></div></div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </section>
+
+    <section id="shopView" class="view">
+      <div class="page-heading"><p class="eyebrow">REWARDS</p><h1>Star shop</h1><p class="muted">Trade stars for colors, themes, and profile badges.</p></div>
+      <div class="reward-banner"><span>Your balance</span><strong id="shopBalance">★ 0</strong></div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+
+    <section id="studentsView" class="view">
+      <div class="page-heading"><p class="eyebrow">CLASS MANAGEMENT</p><h1>Students</h1><p class="muted">Grouped by section. Select a student to open their full record.</p></div>
+      <div class="toolbar"><label class="field"><span>SEARCH</span><input id="studentSearch" type="search" placeholder="Name, student ID, or section"></label><button id="addStudentBtn" class="primary-button" type="button">＋ Add student</button></div>
+      <div id="studentList"></div>
+    </section>
+
+    <section id="submissionsView" class="view">
+      <div class="page-heading"><p class="eyebrow">TEACHER REVIEW</p><h1>Code submissions</h1><p class="muted">Review student files, give feedback, and award stars.</p></div>
+      <div class="panel table-wrap"><table><thead><tr><th>TIME</th><th>STUDENT</th><th>SECTION</th><th>FILE</th><th>STATUS</th><th></th></tr></thead><tbody id="allSubs"></tbody></table></div>
+    </section>
+
+    <section id="historyView" class="view">
+      <div class="page-heading"><p class="eyebrow">ACCOUNT ACCESS</p><h1>Login history</h1><p id="historyDescription" class="muted"></p></div>
+      <div class="toolbar admin-only"><label class="field"><span>SEARCH</span><input id="historySearch" type="search" placeholder="Name, ID, email, or section"></label></div>
+      <div class="panel table-wrap"><table><thead id="historyHead"></thead><tbody id="fullHistory"></tbody></table></div>
+    </section>
+
+    <section id="settingsView" class="view">
+      <div class="page-heading"><p class="eyebrow">PERSONALIZE</p><h1>Settings</h1><p class="muted">Your choices are saved to your account.</p></div>
+      <div class="settings-grid">
+        <article class="panel settings-card">
+          <h2>Appearance</h2>
+          <h3 class="card-sub">Theme</h3><div class="theme-options" id="themeOptions"></div>
+          <div class="student-only"><h3 class="card-sub">Accent color</h3><div class="swatch-row" id="colorOptions"></div>
+          <h3 class="card-sub">Profile badge</h3><div class="badge-row" id="badgeOptions"></div></div>
+        </article>
+        <article class="panel settings-card">
+          <h2>Account</h2>
+          <dl class="profile-list" id="profileList"></dl>
+          <h3 class="card-sub">Change password</h3>
+          <form id="passwordForm">
+            <label class="field wide"><span>CURRENT PASSWORD</span><input id="oldPass" type="password" autocomplete="current-password" required></label>
+            <label class="field wide"><span>NEW PASSWORD (6+ characters)</span><input id="newPass" type="password" autocomplete="new-password" minlength="6" required></label>
+            <button class="primary-button" type="submit">Update password</button>
+          </form>
+          <label class="toggle-row"><input type="checkbox" id="shieldToggle"> <span>Screenshot deterrence: blur the page when the window loses focus or Print Screen is pressed. This discourages casual captures but cannot stop phone cameras or external capture tools.</span></label>
+          <p class="settings-message" id="settingsMsg" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="loginOverlay" class="login-overlay">
+  <section class="login-card" aria-labelledby="loginTitle">
+    <div class="login-brand"><img class="brand-logo large" src="academia-logo.png" alt="Academia Master"></div>
+    <p class="eyebrow centered">CODE. EARN. LEVEL UP.</p>
+    <h1 id="loginTitle">Learn to code,<br><span>one star at a time.</span></h1>
+    <p class="login-intro">Sign in to practice, track your progress, and unlock new lessons.</p>
+    <div class="role-switch" style="grid-template-columns:1fr 1fr" role="tablist" aria-label="Choose account type">
+      <button class="role-option selected" data-role="student" type="button" role="tab" aria-selected="true">Student</button>
+      <button class="role-option" data-role="admin" type="button" role="tab" aria-selected="false">Admin / Teacher</button>
+    </div>
+    <form id="loginForm">
+      <label for="emailInput">Email address</label>
+      <input id="emailInput" type="email" autocomplete="username" placeholder="you@example.com" required>
+      <label for="passwordInput">Password</label>
+      <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      <div class="login-row"><span></span><button id="forgotLink" class="link-button" type="button">Forgot password?</button></div>
+      <p id="loginError" class="form-error" aria-live="polite"></p>
+      <button class="primary-button full-width" type="submit">Sign in →</button>
+    </form>
+    <div class="demo-hint"><strong>Demo account</strong><span id="demoCredentials"></span></div>
+    <p class="login-footnote">Demo build: data is stored only in this browser.</p>
+  </section>
+</div>
+
+<div id="moduleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <section class="module-modal" id="modalBox"><button id="closeModal" class="modal-close" type="button" aria-label="Close">×</button><div id="modalContent"></div></section>
+</div>
+<div id="hoverCard" class="hover-card hidden" role="tooltip"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
